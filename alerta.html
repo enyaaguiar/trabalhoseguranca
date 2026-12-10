@@ -1,0 +1,495 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Alerta de Segurança | VÉRTICE.</title>
+
+    <style>
+        /* =========================
+           CONFIGURAÇÕES GERAIS
+        ========================= */
+
+        :root {
+            --red: #ff2525;
+            --dark-red: #a80000;
+            --black: #090909;
+            --panel: #1b1111;
+            --text: #f4f4f0;
+            --muted: #d1c5c5;
+            --border: #492020;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--black);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        /* =========================
+           CABEÇALHO
+        ========================= */
+
+        header {
+            padding: 24px 7%;
+            border-bottom: 1px solid var(--border);
+            background: #100707;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .brand span {
+            color: var(--red);
+        }
+
+        .tag {
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            color: var(--red);
+        }
+
+        /* =========================
+           FAIXA DE ALERTA
+        ========================= */
+
+        .warning-bar {
+            padding: 12px;
+            background: var(--red);
+            color: white;
+            text-align: center;
+
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: 2px;
+
+            animation: barBlink 1.2s infinite;
+        }
+
+        /* =========================
+           CONTEÚDO PRINCIPAL
+        ========================= */
+
+        main {
+            max-width: 900px;
+            margin: 55px auto;
+            padding: 0 24px;
+        }
+
+        /* =========================
+           PAINEL PRINCIPAL
+        ========================= */
+
+        .hero {
+            position: relative;
+
+            padding: 34px;
+            margin-bottom: 35px;
+
+            background: linear-gradient(
+                135deg,
+                #300909,
+                #170b0b
+            );
+
+            border: 1px solid var(--red);
+            border-left: 7px solid var(--red);
+
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.2);
+
+            animation: alertPulse 2s infinite;
+        }
+
+        .alert-icon {
+            width: 48px;
+            height: 48px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin-bottom: 20px;
+
+            border-radius: 50%;
+            background: var(--red);
+            color: white;
+
+            font-size: 27px;
+            font-weight: bold;
+
+            animation: iconBlink 1s infinite;
+        }
+
+        .eyebrow {
+            margin-bottom: 14px;
+
+            color: var(--red);
+
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            margin-bottom: 18px;
+
+            font-size: clamp(28px, 5vw, 42px);
+            line-height: 1.15;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        /* =========================
+           SEÇÕES INFORMATIVAS
+        ========================= */
+
+        .section {
+            margin: 35px 0;
+        }
+
+        .section h2 {
+            margin-bottom: 12px;
+
+            color: var(--red);
+            font-size: 22px;
+        }
+
+        .section p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* =========================
+           CARDS DE ORIENTAÇÃO
+        ========================= */
+
+        .tips {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+
+            margin-top: 20px;
+        }
+
+        .tip {
+            padding: 22px;
+
+            background: var(--panel);
+            border: 1px solid var(--border);
+
+            transition: 0.25s ease;
+        }
+
+        .tip:hover {
+            border-color: var(--red);
+            transform: translateY(-3px);
+
+            box-shadow: 0 5px 20px rgba(255, 0, 0, 0.12);
+        }
+
+        .tip strong {
+            display: block;
+            margin-bottom: 9px;
+
+            color: var(--red);
+            font-size: 14px;
+        }
+
+        .tip p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* =========================
+           AVISO FINAL
+        ========================= */
+
+        .note {
+            margin-top: 35px;
+            padding: 24px;
+
+            background: #260b0b;
+            border: 1px solid var(--red);
+
+            color: #ddd;
+            font-size: 14px;
+
+            box-shadow: 0 0 18px rgba(255, 0, 0, 0.12);
+        }
+
+        .note strong {
+            color: var(--red);
+        }
+
+        /* =========================
+           RODAPÉ
+        ========================= */
+
+        footer {
+            padding: 25px;
+
+            background: #100707;
+            border-top: 1px solid var(--border);
+
+            color: #888;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        /* =========================
+           ANIMAÇÕES
+        ========================= */
+
+        @keyframes alertPulse {
+            0%, 100% {
+                box-shadow: 0 0 15px rgba(255, 0, 0, 0.15);
+            }
+
+            50% {
+                box-shadow: 0 0 35px rgba(255, 0, 0, 0.4);
+            }
+        }
+
+        @keyframes iconBlink {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.45;
+                transform: scale(1.08);
+            }
+        }
+
+        @keyframes barBlink {
+            0%, 100% {
+                background: #e00000;
+            }
+
+            50% {
+                background: #650000;
+            }
+        }
+
+        /* =========================
+           RESPONSIVIDADE
+        ========================= */
+
+        @media (max-width: 620px) {
+            header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            main {
+                margin: 32px auto;
+            }
+
+            .hero {
+                padding: 24px;
+            }
+
+            .tips {
+                grid-template-columns: 1fr;
+            }
+
+            .warning-bar {
+                font-size: 10px;
+                letter-spacing: 1px;
+            }
+        }
+
+        /* Acessibilidade: reduz movimentos */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header>
+        <div class="brand">
+            VÉRTICE<span>.</span>
+        </div>
+
+        <div class="tag">
+            SIMULAÇÃO EDUCATIVA · SEGURANÇA DIGITAL
+        </div>
+    </header>
+
+    <!-- FAIXA PISCANTE -->
+
+    <div class="warning-bar">
+        ⚠ ATENÇÃO · ALERTA DE SEGURANÇA · ATENÇÃO ⚠
+    </div>
+
+    <main>
+
+        <!-- ALERTA PRINCIPAL -->
+
+        <section class="hero">
+
+            <div class="alert-icon">!</div>
+
+            <div class="eyebrow">
+                ⚠ ALERTA DE SEGURANÇA
+            </div>
+
+            <h1>
+                Você acabou de participar de uma simulação de engenharia social.
+            </h1>
+
+            <p>
+                A promessa de ganhar uma camiseta grátis foi usada como exemplo
+                de isca para incentivar o preenchimento de um formulário.
+                Esta página faz parte de uma atividade acadêmica:
+                nenhum dado foi enviado ou armazenado.
+            </p>
+
+        </section>
+
+        <!-- EXPLICAÇÃO DA SIMULAÇÃO -->
+
+        <section class="section">
+
+            <h2>O que aconteceu?</h2>
+
+            <p>
+                Uma oferta atraente pode despertar curiosidade e fazer alguém
+                agir rapidamente, sem verificar a página. Em golpes reais,
+                formulários semelhantes podem tentar coletar informações pessoais.
+            </p>
+
+        </section>
+
+        <!-- DICAS DE SEGURANÇA -->
+
+        <section class="section">
+
+            <h2>Como identificar esse tipo de abordagem?</h2>
+
+            <div class="tips">
+
+                <article class="tip">
+                    <strong>
+                        01. Desconfie de vantagens inesperadas
+                    </strong>
+
+                    <p>
+                        Brindes e promoções muito generosas podem ser usados
+                        para atrair cliques e cadastros.
+                    </p>
+                </article>
+
+                <article class="tip">
+                    <strong>
+                        02. Confira o endereço do site
+                    </strong>
+
+                    <p>
+                        Verifique o domínio e se ele corresponde ao endereço
+                        oficial da loja ou organização.
+                    </p>
+                </article>
+
+                <article class="tip">
+                    <strong>
+                        03. Pense antes de informar dados
+                    </strong>
+
+                    <p>
+                        Avalie se os dados solicitados são realmente necessários
+                        para participar da promoção.
+                    </p>
+                </article>
+
+                <article class="tip">
+                    <strong>
+                        04. Procure a promoção nos canais oficiais
+                    </strong>
+
+                    <p>
+                        Em vez de confiar em um link recebido, acesse o site
+                        oficial digitando o endereço por conta própria.
+                    </p>
+                </article>
+
+                <article class="tip">
+                    <strong>
+                        05. Cuidado com a urgência
+                    </strong>
+
+                    <p>
+                        Mensagens que pressionam você a agir imediatamente
+                        podem dificultar uma análise cuidadosa.
+                    </p>
+                </article>
+
+                <article class="tip">
+                    <strong>
+                        06. Não reutilize senhas
+                    </strong>
+
+                    <p>
+                        Nunca informe senhas ou códigos de autenticação
+                        em formulários promocionais.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- AVISO FINAL -->
+
+        <div class="note">
+
+            <strong>LEMBRE-SE:</strong>
+
+            antes de preencher um formulário, pare, observe e verifique
+            a origem da oferta. Nesta simulação, os campos foram
+            demonstrativos e nenhuma informação foi coletada.
+
+        </div>
+
+    </main>
+
+    <!-- RODAPÉ -->
+
+    <footer>
+        Trabalho acadêmico - Segurança da Informação ·
+        Simulação educativa da VÉRTICE.
+    </footer>
+
+</body>
+</html>

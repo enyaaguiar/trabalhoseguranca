@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VÉRTICE — moda urbana, básicos e peças para todos os dias.">
+  <title>VÉRTICE - Vista seu ritmo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #20211f;
+      --muted: #777971;
+      --paper: #f6f5f0;
+      --white: #fff;
+      --line: #e5e3dc;
+      --accent: #d8ff45;
+      --accent-dark: #9bbd13;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--paper); color: var(--ink); font-family: 'DM Sans', sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; font: inherit; }
+
+    .announcement {
+      background: var(--ink);
+      color: #fff;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .announcement strong { color: var(--accent); font-weight: 700; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246,245,240,.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      max-width: 1380px;
+      min-height: 82px;
+      margin: auto;
+      padding: 0 5.2%;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 28px;
+    }
+    .main-nav { display: flex; align-items: center; gap: 27px; }
+    .main-nav a, .header-actions button {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .main-nav a { position: relative; padding: 8px 0; }
+    .main-nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 2px;
+      width: 0;
+      height: 2px;
+      background: var(--ink);
+      transition: width .2s ease;
+    }
+    .main-nav a:hover::after { width: 100%; }
+    .logo {
+      font-family: 'Manrope', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -.09em;
+      text-align: center;
+    }
+    .logo span { display: inline-block; transform: skew(-8deg); }
+    .header-actions { display: flex; justify-content: flex-end; align-items: center; gap: 22px; }
+    .header-actions button { border: 0; background: transparent; cursor: pointer; }
+    .bag-button { display: flex; align-items: center; gap: 8px; }
+    .bag-count {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      font-size: 11px;
+    }
+    .menu-toggle { display: none; border: 0; background: transparent; font-size: 24px; cursor: pointer; }
+
+    .hero {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 28px 5.2% 72px;
+    }
+    .hero-panel {
+      min-height: 570px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      background: #b9b6a8;
+      color: #fff;
+      isolation: isolate;
+    }
+    .hero-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background-image: url('principal.jpg');
+      background-size: cover;
+      background-position: center 38%;
+      transform: scale(1.01);
+    }
+    .hero-panel::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(90deg, rgba(15,16,14,.72) 0%, rgba(15,16,14,.22) 58%, rgba(15,16,14,.04) 100%), linear-gradient(0deg, rgba(0,0,0,.28), transparent 60%);
+    }
+    .hero-copy { max-width: 690px; padding: 66px 7%; }
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 20px; }
+    .hero h1 {
+      max-width: 620px;
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(46px, 6.3vw, 88px);
+      line-height: .98;
+      letter-spacing: -.075em;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .hero p { max-width: 390px; margin-top: 22px; color: rgba(255,255,255,.88); font-size: 15px; line-height: 1.65; }
+    .button-dark, .button-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 25px;
+      margin-top: 28px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .button-dark:hover, .button-light:hover { background: #e7ff91; transform: translateY(-2px); }
+    .hero-index { position: absolute; right: 28px; bottom: 25px; font-size: 10px; letter-spacing: .18em; }
+
+    .category-strip {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 5.2% 72px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .category {
+      min-height: 170px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+      color: #fff;
+      background: #555;
+      isolation: isolate;
+    }
+    .category::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background-size: cover;
+      background-position: center;
+      transition: transform .45s ease;
+    }
+    .category:hover::before { transform: scale(1.06); }
+    .category::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(0,0,0,.62), transparent 75%); }
+    .category:nth-child(1)::before { background-image: url('feminino.jpg'); }
+    .category:nth-child(2)::before { background-image: url('unissex.jpg'); }
+    .category:nth-child(3)::before { background-image: url('acessorios.jpg'); }
+    .category strong { font-family: 'Manrope', sans-serif; font-size: 25px; letter-spacing: -.04em; text-transform: uppercase; }
+    .category span { margin-left: auto; font-size: 23px; }
+
+    .section { max-width: 1380px; margin: 0 auto; padding: 0 5.2% 86px; }
+    .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
+    .section-kicker { margin-bottom: 9px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .section h2 { font-family: 'Manrope', sans-serif; font-size: clamp(30px, 4vw, 48px); line-height: 1; letter-spacing: -.065em; text-transform: uppercase; }
+    .text-link { border-bottom: 1px solid var(--ink); padding-bottom: 5px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .filter-btn { border: 1px solid #d7d5ce; background: transparent; border-radius: 30px; padding: 9px 16px; font-size: 11px; font-weight: 600; cursor: pointer; }
+    .filter-btn.active, .filter-btn:hover { border-color: var(--ink); background: var(--ink); color: #fff; }
+    .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 14px; }
+    .product-card { min-width: 0; }
+    .product-image { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #e7e5de; }
+    .product-image img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .45s ease; }
+    .product-card:hover .product-image img { transform: scale(1.045); }
+    .product-tag { position: absolute; left: 12px; top: 12px; padding: 7px 9px; background: var(--accent); font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .add-button { position: absolute; left: 12px; right: 12px; bottom: 12px; min-height: 42px; border: 0; background: rgba(255,255,255,.94); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; opacity: 0; transform: translateY(8px); transition: .2s ease; }
+    .product-card:hover .add-button, .add-button:focus { opacity: 1; transform: translateY(0); }
+    .product-info { display: flex; justify-content: space-between; gap: 12px; padding-top: 13px; }
+    .product-name { font-size: 13px; font-weight: 600; }
+    .product-detail { margin-top: 5px; color: var(--muted); font-size: 11px; }
+    .product-price { font-size: 13px; font-weight: 700; white-space: nowrap; }
+
+    .campaign {
+      max-width: 1380px;
+      margin: 0 auto 88px;
+      padding: 0 5.2%;
+    }
+    .campaign-inner { min-height: 320px; display: grid; grid-template-columns: 1.05fr .95fr; background: var(--accent); }
+    .campaign-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 50px 10%; }
+    .campaign-copy .eyebrow { margin-bottom: 13px; }
+    .campaign h2 { max-width: 520px; font-family: 'Manrope', sans-serif; font-size: clamp(35px, 4.5vw, 59px); line-height: .98; letter-spacing: -.07em; text-transform: uppercase; }
+    .campaign p { max-width: 390px; margin-top: 16px; font-size: 13px; line-height: 1.6; }
+    .button-light { border-color: var(--ink); background: var(--ink); color: #fff; }
+    .button-light:hover { background: #3a3b36; }
+    .campaign-image { min-height: 320px; background: url('proximolook.jpg') center 42% / cover; }
+
+
+    .free-tee {
+      max-width: 1380px;
+      margin: 0 auto 88px;
+      padding: 0 5.2%;
+    }
+    .free-tee-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #22231f;
+      color: #fff;
+      overflow: hidden;
+    }
+    .free-tee-copy { padding: 54px 9%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .free-tee-copy .eyebrow { color: var(--accent); margin-bottom: 14px; }
+    .free-tee h2 { max-width: 540px; font-family: 'Manrope', sans-serif; font-size: clamp(36px, 4.5vw, 62px); line-height: .98; letter-spacing: -.07em; text-transform: uppercase; }
+    .free-tee-copy p { max-width: 420px; margin-top: 17px; color: #d0d1c9; font-size: 13px; line-height: 1.7; }
+    .free-tee-form { width: 100%; max-width: 440px; margin-top: 25px; display: grid; gap: 12px; }
+    .free-tee-form label { display: grid; gap: 6px; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .free-tee-form input { width: 100%; min-height: 46px; padding: 0 13px; border: 1px solid #686960; border-radius: 0; background: #fff; color: #20211f; font: inherit; font-size: 13px; }
+    .free-tee-form button { min-height: 49px; margin-top: 4px; border: 0; background: var(--accent); color: var(--ink); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+    .free-tee-form button:hover { background: #e7ff91; }
+    .free-tee-note { margin-top: 12px; color: #b8b9b1; font-size: 10px; line-height: 1.5; }
+    .free-tee-image { min-height: 440px; background: url('camisetagratis.jpg') center / cover; }
+
+    /* Carrossel de camisetas grátis */
+.tee-carousel {
+  position: relative;
+  min-height: 440px;
+  height: 100%;
+  overflow: hidden;
+  background: #333;
+}
+
+.tee-slide {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tee-slide.active {
+  display: block;
+}
+
+.tee-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tee-caption {
+  position: absolute;
+  bottom: 25px;
+  left: 25px;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.tee-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: white;
+  color: #20211f;
+  font-size: 26px;
+  font-weight: bold;
+  cursor: pointer;
+  opacity: 1;
+  visibility: visible;
+}
+
+.tee-prev { left: 15px; }
+.tee-next { right: 15px; }
+
+.tee-dots {
+  position: absolute;
+  bottom: 27px;
+  right: 25px;
+  display: flex;
+  gap: 7px;
+}
+
+.tee-dot {
+  width: 8px;
+  height: 8px;
+  border: none;
+  border-radius: 50%;
+  background: #ffffff80;
+  cursor: pointer;
+}
+
+.tee-dot.active {
+  background: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .tee-carousel,
+  .tee-slide {
+    min-height: 280px;
+    height: 280px;
+  }
+}
+
+    .newsletter { background: #e9e8e1; padding: 58px 5.2%; text-align: center; }
+    .newsletter h2 { font-family: 'Manrope', sans-serif; font-size: clamp(27px, 3vw, 39px); letter-spacing: -.06em; text-transform: uppercase; }
+    .newsletter p { max-width: 450px; margin: 12px auto 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .newsletter-note { margin-top: 14px; color: #777; font-size: 10px; }
+
+    footer { background: var(--ink); color: #fff; padding: 48px 5.2% 24px; }
+    .footer-inner { max-width: 1260px; margin: auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 45px; }
+    .footer-logo { font-family: 'Manrope', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -.09em; }
+    .footer-about { max-width: 320px; margin-top: 12px; color: #b8b9b1; font-size: 12px; line-height: 1.7; }
+    .footer-col h3 { margin-bottom: 15px; color: var(--accent); font-size: 10px; letter-spacing: .15em; text-transform: uppercase; }
+    .footer-col a { display: block; width: fit-content; margin: 10px 0; color: #d5d5cf; font-size: 12px; }
+    .footer-bottom { max-width: 1260px; margin: 38px auto 0; padding-top: 18px; border-top: 1px solid #41423d; display: flex; justify-content: space-between; gap: 20px; color: #92948b; font-size: 10px; }
+    .academic-note { color: #b8b9b1; }
+
+    .toast { position: fixed; right: 24px; bottom: 24px; z-index: 50; padding: 14px 18px; background: var(--ink); color: #fff; font-size: 12px; box-shadow: 0 8px 30px #0002; opacity: 0; transform: translateY(12px); pointer-events: none; transition: .25s ease; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .header-inner { grid-template-columns: auto 1fr auto; padding: 0 4%; }
+      .menu-toggle { display: block; }
+      .main-nav { display: none; position: absolute; top: 82px; left: 0; right: 0; padding: 20px 5%; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 14px; }
+      .main-nav.open { display: flex; }
+      .logo { grid-column: 2; }
+      .header-actions { grid-column: 3; }
+      .hero, .category-strip, .section, .campaign { padding-left: 4%; padding-right: 4%; }
+      .hero-panel { min-height: 500px; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+      .add-button { opacity: 1; transform: none; }
+    }
+    @media (max-width: 600px) {
+      .announcement { font-size: 9px; }
+      .header-inner { min-height: 68px; gap: 10px; }
+      .main-nav { top: 68px; }
+      .logo { font-size: 24px; }
+      .header-actions { gap: 10px; }
+      .header-actions .search-action { display: none; }
+      .hero { padding-top: 14px; padding-bottom: 48px; }
+      .hero-panel { min-height: 490px; }
+      .hero-panel::before { background-position: 57% center; }
+      .hero-copy { padding: 36px 7%; }
+      .hero h1 { font-size: clamp(43px, 13vw, 65px); }
+      .hero p { font-size: 13px; }
+      .category-strip { grid-template-columns: 1fr; gap: 10px; padding-bottom: 55px; }
+      .category { min-height: 130px; }
+      .section { padding-bottom: 60px; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .product-grid { gap: 20px 10px; }
+      .product-info { flex-direction: column; gap: 5px; }
+      .campaign { margin-bottom: 60px; }
+      .free-tee { margin-bottom: 60px; }
+      .free-tee-inner { grid-template-columns: 1fr; }
+      .free-tee-copy { padding: 38px 8%; }
+      .free-tee-image { min-height: 230px; }
+      .campaign-inner { grid-template-columns: 1fr; }
+      .campaign-copy { padding: 38px 8%; }
+      .campaign-image { min-height: 230px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; }
+    }
+  </style>
+</head>
+<body id="topo">
+  <div class="announcement"><strong>DROP ESPECIAL</strong> · até 40% OFF em peças selecionadas · edição limitada</div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+        <a href="#novidades">Novidades</a>
+        <a href="#colecao">Coleção</a>
+        <a href="#campanha">Ofertas</a>
+      </nav>
+      <a class="logo" href="#topo" aria-label="Vértice — início"><span>VÉRTICE.</span></a>
+      <div class="header-actions">
+        <button class="search-action" type="button" onclick="document.getElementById('colecao').scrollIntoView({behavior:'smooth'})">Buscar</button>
+        <button class="bag-button" type="button" id="bagButton" aria-label="Sacola de compras">Sacola <span class="bag-count" id="bagCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="novidades">
+      <div class="hero-panel">
+        <div class="hero-copy">
+          <div class="eyebrow">Coleção  /  2026</div>
+          <h1>Vista seu<br>próprio ritmo.</h1>
+          <p>Peças versáteis, conforto sem esforço e personalidade em cada detalhe. Descubra a nova coleção VÉRTICE.</p>
+          <a class="button-dark" href="#colecao">Explorar coleção&nbsp; ↗</a>
+        </div>
+        <div class="hero-index">01 - 03&nbsp;&nbsp; NOVA TEMPORADA</div>
+      </div>
+    </section>
+
+    <section class="category-strip" aria-label="Categorias">
+      <a class="category" href="#colecao" data-category-link="feminino"><strong>Feminino</strong><span>↗</span></a>
+      <a class="category" href="#colecao" data-category-link="unissex"><strong>Unissex</strong><span>↗</span></a>
+      <a class="category" href="#colecao" data-category-link="acessorios"><strong>Acessórios</strong><span>↗</span></a>
+    </section>
+
+    <section class="section" id="colecao">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">Escolhas da temporada</div>
+          <h2>Novidades para você</h2>
+        </div>
+        <a class="text-link" href="#colecao">Ver coleção completa&nbsp; ↗</a>
+      </div>
+      <div class="filters" aria-label="Filtrar produtos">
+        <button class="filter-btn active" data-filter="todos">Todos</button>
+        <button class="filter-btn" data-filter="feminino">Feminino</button>
+        <button class="filter-btn" data-filter="unissex">Unissex</button>
+        <button class="filter-btn" data-filter="acessorios">Acessórios</button>
+      </div>
+      <div class="product-grid" id="productGrid">
+        <article class="product-card" data-category="feminino">
+          <div class="product-image">
+            <img src="calça-jeans-vintage.jpg" alt="Calça Heritage">
+            <span class="product-tag">Novo</span>
+            <button class="add-button" data-product="Calça Heritage">Adicionar à sacola +</button>
+          </div>
+          <div class="product-info"><div><div class="product-name">Calça Heritage</div><div class="product-detail">Jeans escurecido · Azul Escuro</div></div><div class="product-price">R$ 129,90</div></div>
+        </article>
+        <article class="product-card" data-category="unissex">
+          <div class="product-image">
+            <img src="camiseta.jpg" alt="Camiseta básica em tom neutro">
+            <span class="product-tag">Mais vendido</span>
+            <button class="add-button" data-product="Camiseta Horizonte">Adicionar à sacola +</button>
+          </div>
+          <div class="product-info"><div><div class="product-name">Camiseta Horizonte</div><div class="product-detail">Algodão · Off-white</div></div><div class="product-price">R$ 89,90</div></div>
+        </article>
+        <article class="product-card" data-category="feminino">
+          <div class="product-image">
+           <img src="calça.jpg" alt="Calça da promoção">
+            <span class="product-tag">Edição limitada</span>
+            <button class="add-button" data-product="Calça Bloom">Adicionar à sacola +</button>
+          </div>
+          <div class="product-info"><div><div class="product-name">Calça Bloom</div><div class="product-detail">Sarja leve · Malva</div></div><div class="product-price">R$ 189,90</div></div>
+        </article>
+        <article class="product-card" data-category="acessorios">
+          <div class="product-image">
+            <img src="bolsa.jpg" alt="Bolsa em couro">
+            <span class="product-tag">Novo</span>
+            <button class="add-button" data-product="Bolsa Traços">Adicionar à sacola +</button>
+          </div>
+          <div class="product-info"><div><div class="product-name">Bolsa Traços</div><div class="product-detail">Couro sintético · Caramelo</div></div><div class="product-price">R$ 159,90</div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="free-tee" id="camiseta-gratis">
+      <div class="free-tee-inner">
+        <div class="free-tee-copy">
+          <div class="eyebrow">Presente especial VÉRTICE.</div>
+          <h2>Ganhe uma camiseta grátis.</h2>
+          <p>Preencha o formulário para participar da nossa ação promocional e concorrer a uma camiseta exclusiva.</p>
+          <form class="free-tee-form" id="freeTeeForm">
+            <label for="promoName">Nome completo
+              <input id="promoName" name="nome" type="text" placeholder="Nome completo" autocomplete="off" pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’ -]*" title="Use apenas letras e espaços." required>
+            </label>
+            <label for="promoEmail">E-mail
+              <input id="promoEmail" name="email" type="email" placeholder="voce@exemplo.com" autocomplete="off" required>
+            </label>
+            <label for="promoCpf">CPF
+              <input id="promoCpf" name="cpf" type="text" placeholder="11 números" autocomplete="off" inputmode="numeric" maxlength="11" pattern="\d{11}" title="Digite exatamente 11 números, sem pontos ou traços." required>
+            </label>
+            <label for="promoPhone">Telefone
+              <input id="promoPhone" name="telefone" type="tel" placeholder="DDD + número" autocomplete="off" inputmode="numeric" maxlength="11" pattern="\d{10,11}" title="Digite 10 ou 11 números, incluindo o DDD, sem símbolos." required>
+            </label>
+            <label for="promoAddress">Rua / avenida
+              <input id="promoAddress" name="endereco" type="text" placeholder="Ex.: Rua das Flores" autocomplete="off" pattern="[A-Za-zÀ-ÿ0-9'’ .-]+" title="Informe o nome da rua ou avenida." required>
+            </label>
+            <label for="promoHouseNumber">Número da casa / prédio
+              <input id="promoHouseNumber" name="numero" type="text" placeholder="Ex.: 123" autocomplete="off" inputmode="numeric" pattern="\d+" title="Use apenas números." required>
+            </label>
+            <label for="promoApartment">Apartamento / complemento (opcional)
+              <input id="promoApartment" name="apartamento" type="text" placeholder="Ex.: Apto 302, bloco B" autocomplete="off" pattern="[A-Za-zÀ-ÿ0-9 .ºª/-]*" title="Use letras e números, se necessário.">
+            </label>
+            <label for="promoNeighborhood">Bairro
+              <input id="promoNeighborhood" name="bairro" type="text" placeholder="Bairro" autocomplete="off" pattern="[A-Za-zÀ-ÿ0-9'’ .-]+" title="Informe um bairro usando letras e números." required>
+            </label>
+            <button type="submit">Quero minha camiseta&nbsp; ↗</button>
+          </form>
+          <div class="free-tee-note">O formulário não envia nem armazena informações.</div>
+        </div>
+        <div class="tee-carousel">
+
+  <div class="tee-slide active">
+    <img src="camiseta-feminina.jpg" alt="Camiseta feminina VÉRTICE">
+    <span class="tee-caption">Coleção feminina</span>
+  </div>
+
+  <div class="tee-slide">
+    <img src="camiseta-masculina.jpg" alt="Camiseta masculina VÉRTICE">
+    <span class="tee-caption">Coleção masculina</span>
+  </div>
+
+  <div class="tee-slide">
+    <img src="camiseta-feminina2.jpg" alt="Outro modelo feminino">
+    <span class="tee-caption">Modelo exclusivo</span>
+  </div>
+
+  <div class="tee-slide">
+    <img src="camiseta-masculina2.jpg" alt="Outro modelo masculino">
+    <span class="tee-caption">Modelo exclusivo</span>
+  </div>
+
+  <button class="tee-arrow tee-prev" type="button" aria-label="Imagem anterior">‹</button>
+  <button class="tee-arrow tee-next" type="button" aria-label="Próxima imagem">›</button>
+
+  <div class="tee-dots">
+    <button class="tee-dot active" type="button" aria-label="Imagem 1"></button>
+    <button class="tee-dot" type="button" aria-label="Imagem 2"></button>
+    <button class="tee-dot" type="button" aria-label="Imagem 3"></button>
+    <button class="tee-dot" type="button" aria-label="Imagem 4"></button>
+  </div>
+
+</div>
+      </div>
+    </section>
+
+    <section class="campaign" id="campanha">
+      <div class="campaign-inner">
+        <div class="campaign-copy">
+          <div class="eyebrow">Uma oportunidade para renovar</div>
+          <h2>Seu próximo look está aqui.</h2>
+          <p>Escolha suas peças favoritas e aproveite condições especiais por tempo limitado.</p>
+          <a class="button-light" href="#colecao">Ver ofertas&nbsp; ↗</a>
+        </div>
+        <div class="campaign-image" role="img" aria-label="Pessoas usando looks urbanos"></div>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <div class="section-kicker">Entre para a lista</div>
+      <h2>Novidades no seu tempo.</h2>
+      <p>Acompanhe os próximos lançamentos e descubra as novidades da VÉRTICE.</p>
+      <div class="newsletter-note">Nenhum dado pessoal é solicitado ou armazenado.</div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">VÉRTICE.</div>
+        <p class="footer-about">Moda para acompanhar seus movimentos. Design essencial, conforto e atitude para todos os dias.</p>
+      </div>
+      <div class="footer-col"><h3>Explore</h3><a href="#novidades">Novidades</a><a href="#colecao">Coleção</a><a href="#campanha">Ofertas</a></div>
+      <div class="footer-col"><h3>Atendimento</h3><a href="#topo">Dúvidas frequentes</a><a href="#topo">Trocas e devoluções</a><a href="#topo">Contato</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 VÉRTICE.</span><span class="academic-note">Loja de moda.</span></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Produto adicionado à sacola.</div>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    menuToggle.addEventListener('click', () => {
+      const open = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      menuToggle.textContent = open ? '×' : '☰';
+    });
+
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Abrir menu');
+        menuToggle.textContent = '☰';
+      });
+    });
+
+    let bagCount = 0;
+    const bagCountElement = document.getElementById('bagCount');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    document.querySelectorAll('.add-button').forEach(button => {
+      button.addEventListener('click', () => {
+        bagCount += 1;
+        bagCountElement.textContent = bagCount;
+        toast.textContent = `${button.dataset.product} adicionado à sacola demonstrativa.`;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+      });
+    });
+
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const products = document.querySelectorAll('.product-card');
+    function applyFilter(filter) {
+      filterButtons.forEach(button => button.classList.toggle('active', button.dataset.filter === filter));
+      products.forEach(product => {
+        product.hidden = filter !== 'todos' && product.dataset.category !== filter;
+      });
+    }
+    filterButtons.forEach(button => button.addEventListener('click', () => applyFilter(button.dataset.filter)));
+    document.querySelectorAll('[data-category-link]').forEach(link => {
+      link.addEventListener('click', () => applyFilter(link.dataset.categoryLink));
+    });
+    // Restringe os campos ao tipo de conteúdo esperado. Nada é enviado ou armazenado.
+    const nameField = document.getElementById('promoName');
+    nameField.addEventListener('input', () => {
+      nameField.value = nameField.value.replace(/[^\p{L}\s'’-]/gu, '');
+    });
+
+    const digitsOnly = (fieldId, maxLength) => {
+      const field = document.getElementById(fieldId);
+      field.addEventListener('input', () => {
+        field.value = field.value.replace(/\D/g, '').slice(0, maxLength);
+      });
+    };
+    digitsOnly('promoCpf', 11);
+    digitsOnly('promoPhone', 11);
+    digitsOnly('promoHouseNumber', 8);
+
+const textAndNumbersOnly = (fieldId) => {
+      const field = document.getElementById(fieldId);
+      field.addEventListener('input', () => {
+        field.value = field.value.replace(/[^\p{L}\p{N}\s'’ºª.,/-]/gu, '');
+      });
+    };
+    textAndNumbersOnly('promoAddress');
+    textAndNumbersOnly('promoApartment');
+    textAndNumbersOnly('promoNeighborhood');
+
+        // Formulário demonstrativo: valida localmente e não envia nem armazena os dados.
+    document.getElementById('freeTeeForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const cpf = document.getElementById('promoCpf');
+      const phone = document.getElementById('promoPhone');
+      const email = document.getElementById('promoEmail');
+
+      if (!form.reportValidity()) return;
+      if (cpf.value.replace(/\D/g, '').length !== 11) {
+        alert('Digite 11 números para o CPF.');
+        cpf.focus();
+        return;
+      }
+      if (![10, 11].includes(phone.value.replace(/\D/g, '').length)) {
+        alert('Digite um telefone com DDD.');
+        phone.focus();
+        return;
+      }
+      if (!email.value.includes('@')) {
+        alert('Digite um e-mail válido, com @.');
+        email.focus();
+        return;
+      }
+      window.location.href = 'alerta.html?origem=promocao-camiseta';
+    });
+
+    document.getElementById('bagButton').addEventListener('click', () => {
+      toast.textContent = bagCount
+        ? `Sua sacola tem ${bagCount} ${bagCount === 1 ? 'item' : 'itens'}. Nenhuma compra será realizada.`
+        : 'Sua sacola está vazia. Escolha uma peça para começar.';
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    });
+    // Carrossel de camisetas
+const teeSlides = document.querySelectorAll('.tee-slide');
+const teeDots = document.querySelectorAll('.tee-dot');
+const teePrev = document.querySelector('.tee-prev');
+const teeNext = document.querySelector('.tee-next');
+
+let currentTee = 0;
+
+function showTee(index) {
+  teeSlides[currentTee].classList.remove('active');
+  teeDots[currentTee].classList.remove('active');
+
+  currentTee = (index + teeSlides.length) % teeSlides.length;
+
+  teeSlides[currentTee].classList.add('active');
+  teeDots[currentTee].classList.add('active');
+}
+
+teeNext.addEventListener('click', () => {
+  showTee(currentTee + 1);
+});
+
+teePrev.addEventListener('click', () => {
+  showTee(currentTee - 1);
+});
+
+teeDots.forEach((dot, index) => {
+  dot.addEventListener('click', () => showTee(index));
+});
+  </script>
+</body>
+</html>
